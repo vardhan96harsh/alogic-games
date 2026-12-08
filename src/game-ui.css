@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+@keyframes jt-in {
+  from {
+    opacity: 0.4;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .game-page :where(a, button):focus-visible {
+    outline: 2px solid #56e5ff;
+    outline-offset: 4px;
+  }
+
+  .game-page :focus-visible {
+    outline: 3px solid #56e5ff;
+    outline-offset: 5px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    .game-page *,
+    .game-page *::before,
+    .game-page *::after {
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
